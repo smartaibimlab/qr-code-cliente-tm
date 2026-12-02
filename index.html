@@ -125,14 +125,8 @@
         const resp = await fetch(APPS_SCRIPT_URL + "?pasta=" + encodeURIComponent(pastaId));
         const dados = await resp.json();
 
-        // Exibe o nome personalizado da URL, ou o título padrão na pasta padrão, ou o nome do arquivo
-        if (nomePersonalizado) {
-          document.getElementById("titulo-projeto").textContent = nomePersonalizado;
-        } else if (pastaId === PASTA_PADRAO) {
-          document.getElementById("titulo-projeto").textContent = "Acesso ao Arquivo Digital";
-        } else {
-          document.getElementById("titulo-projeto").textContent = dados.nome;
-        }
+        // Título fixo "Acesso ao Arquivo Digital" (ou o texto de &nome= no link, se houver)
+        document.getElementById("titulo-projeto").textContent = nomePersonalizado || "Acesso ao Arquivo Digital";
 
         document.getElementById("subtitulo").textContent = "Escolha abaixo como deseja visualizar o projeto no seu dispositivo:";
 
