@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualizador BIM - Governo do Maranhão</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #132240 0%, #090f1d 100%);
+      color: #f8fafc;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; padding: 20px;
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: #131f3a;
+      border: 1px solid #263859;
+      border-radius: 18px;
+      padding: 36px 28px 32px 28px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    /* Faixa discreta no topo com as cores da bandeira */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1d4ed8 0%, #1d4ed8 35%, #ffffff 35%, #ffffff 50%, #dc2626 50%, #dc2626 100%);
+    }
+    .logo {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      max-height: none;
+      height: auto;
+      margin: 0px auto 20px auto;
+      object-fit: contain;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 8px 0;
+      color: #ffffff;
+      word-break: break-word;
+      letter-spacing: 0.3px;
+    }
+    p {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin: 0 0 28px 0;
+      line-height: 1.5;
+    }
+    .btn {
+      display: block; width: 100%; cursor: pointer;
+      padding: 16px; border-radius: 11px;
+      font-size: 16px; font-weight: 600; margin-bottom: 14px;
+      background: linear-gradient(135deg, #254b85 0%, #1b3664 100%);
+      border: 1px solid #3863a8;
+      color: #f8fafc;
+      box-shadow: 0 4px 14px rgba(10, 20, 42, 0.45);
+      transition: all 0.2s ease;
+    }
+    .btn:last-of-type { margin-bottom: 0; }
+    .btn:not(:disabled):hover {
+      background: linear-gradient(135deg, #2f5c9e 0%, #22437a 100%);
+      border-color: #5282cf;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(27, 54, 100, 0.65);
+    }
+    .btn:not(:disabled):active {
+      transform: translateY(0);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="./logo.png" alt="Logotipo SEGOV - Governo do Maranhão" class="logo" onerror="this.style.display='none'">
+    <h1 id="titulo-projeto">Carregando projeto...</h1>
+    <p id="subtitulo">Buscando arquivos na pasta do projeto...</p>
+
+    <button type="button" id="btn3d" class="btn" disabled>🧊 Abrir Modelo 3D Interativo</button>
+    <button type="button" id="btnPdf" class="btn" disabled>📄 Abrir as Plantas do Projeto</button>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzm4cSvRMULFnXswbKa_7LwwMIMU6TfjhSlmHq43p1dUuB91JnHuIlELCUHwAu46OjkBQ/exec";
+    const PASTA_PADRAO = "1tOF9nQjSNPEozJhqADrXeyANCoMrbO01";
+
+    const params = new URLSearchParams(window.location.search);
+    const pastaId = params.get("pasta") || PASTA_PADRAO;
+    const nomePersonalizado = params.get("nome");
+
+    async function carregarPasta() {
+      try {
+        const resp = await fetch(APPS_SCRIPT_URL + "?pasta=" + encodeURIComponent(pastaId));
+        const dados = await resp.json();
+
+        // Exibe o nome personalizado da URL, ou "Delegacia do Riachão - MA" na pasta padrão, ou o nome do arquivo
+        if (nomePersonalizado) {
+          document.getElementById("titulo-projeto").textContent = nomePersonalizado;
+        } else if (pastaId === PASTA_PADRAO) {
+          document.getElementById("titulo-projeto").textContent = "SPO - Setor de Projeto e Orçamento";
+        } else {
+          document.getElementById("titulo-projeto").textContent = dados.nome;
+        }
+
+        document.getElementById("subtitulo").textContent = "Escolha abaixo como deseja visualizar o projeto no seu dispositivo:";
+
+        const btn3d = document.getElementById("btn3d");
+        const btnPdf = document.getElementById("btnPdf");
+
+        if (dados.ifcId) {
+          const ifcDirectUrl = APPS_SCRIPT_URL + "?id=" + encodeURIComponent(dados.ifcId);
+          const viewerHost = "https://" + "www.ifcvieweronline.eu/";
+          const link3d = viewerHost + "?model=" + encodeURIComponent(ifcDirectUrl) +
+            "&ui=minimal&validate=0&toolbar=1&finish=daylight&lang=pt";
+
+          btn3d.disabled = false;
+          btn3d.onclick = () => { window.location.href = link3d; };
+        }
+
+        if (dados.pdfUrl) {
+          btnPdf.disabled = false;
+          btnPdf.onclick = () => { window.location.href = dados.pdfUrl; };
+        } else {
+          btnPdf.textContent = "📄 Plantas não encontradas na pasta";
+        }
+      } catch (e) {
+        document.getElementById("titulo-projeto").textContent = "Erro ao acessar pasta";
+        document.getElementById("subtitulo").textContent = "Verifique se a pasta está compartilhada como pública no Google Drive.";
+      }
+    }
+
+    carregarPasta();
+  </script>
+</body>
+</html>
