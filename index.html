@@ -3,89 +3,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visualizador BIM - Governo do Maranhão</title>
+  <title>Visualizador BIM - Tiago Mendonça Arquitetura e Engenharia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
+    /* Paleta da marca */
+    :root {
+      --azul: #0D1B2A;      /* azul-marinho da logo */
+      --oliva: #8A9A5B;     /* verde-oliva da linha */
+      --areia: #D9D3C7;     /* bege */
+      --papel: #F4F4F2;     /* off-white */
+      --texto-suave: #5B6470;
+    }
     * { box-sizing: border-box; }
     body {
-      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #132240 0%, #090f1d 100%);
-      color: #f8fafc;
+      margin: 0;
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 300;
+      background: var(--papel);
+      color: var(--azul);
       display: flex; align-items: center; justify-content: center;
       min-height: 100vh; padding: 20px;
     }
     .card {
-      position: relative;
-      overflow: hidden;
-      background: #131f3a;
-      border: 1px solid #263859;
-      border-radius: 18px;
-      padding: 36px 28px 32px 28px;
+      background: #ffffff;
+      border: 1px solid var(--areia);
+      border-radius: 6px;
+      padding: 40px 32px 36px 32px;
       max-width: 460px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    }
-    /* Faixa discreta no topo com as cores da bandeira */
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #1d4ed8 0%, #1d4ed8 35%, #ffffff 35%, #ffffff 50%, #dc2626 50%, #dc2626 100%);
+      box-shadow: 0 18px 40px rgba(13, 27, 42, 0.08);
     }
     .logo {
       display: block;
       width: 100%;
-      max-width: 400px;
-      max-height: none;
+      max-width: 320px;
       height: auto;
-      margin: 0px auto 20px auto;
+      margin: 0 auto 26px auto;
       object-fit: contain;
     }
     h1 {
-      font-size: 22px;
-      margin: 0 0 8px 0;
-      color: #ffffff;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 500;
+      font-size: 21px;
+      letter-spacing: 1.5px;
+      margin: 0 0 10px 0;
+      color: var(--azul);
       word-break: break-word;
-      letter-spacing: 0.3px;
     }
     p {
       font-size: 14px;
-      color: #cbd5e1;
-      margin: 0 0 28px 0;
-      line-height: 1.5;
+      color: var(--texto-suave);
+      margin: 0 0 30px 0;
+      line-height: 1.6;
     }
     .btn {
       display: block; width: 100%; cursor: pointer;
-      padding: 16px; border-radius: 11px;
-      font-size: 16px; font-weight: 600; margin-bottom: 14px;
-      background: linear-gradient(135deg, #254b85 0%, #1b3664 100%);
-      border: 1px solid #3863a8;
-      color: #f8fafc;
-      box-shadow: 0 4px 14px rgba(10, 20, 42, 0.45);
-      transition: all 0.2s ease;
+      padding: 16px; border-radius: 4px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 13px; font-weight: 500;
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 14px;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
     .btn:last-of-type { margin-bottom: 0; }
-    .btn:not(:disabled):hover {
-      background: linear-gradient(135deg, #2f5c9e 0%, #22437a 100%);
-      border-color: #5282cf;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(27, 54, 100, 0.65);
+    /* Botão principal: azul-marinho sólido */
+    .btn-3d {
+      background: var(--azul);
+      border: 1px solid var(--azul);
+      color: var(--papel);
     }
-    .btn:not(:disabled):active {
-      transform: translateY(0);
+    .btn-3d:not(:disabled):hover {
+      background: #1a2f45;
+      border-color: var(--oliva);
+      transform: translateY(-1px);
     }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    /* Botão secundário: contorno azul-marinho */
+    .btn-pdf {
+      background: transparent;
+      border: 1px solid var(--azul);
+      color: var(--azul);
+    }
+    .btn-pdf:not(:disabled):hover {
+      background: var(--oliva);
+      border-color: var(--oliva);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .btn:not(:disabled):active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    @media (max-width: 420px) {
+      .card { padding: 32px 20px 28px 20px; }
+      .btn { letter-spacing: 1px; font-size: 12px; padding: 15px 10px; }
+      h1 { font-size: 19px; letter-spacing: 1px; }
+    }
   </style>
 </head>
 <body>
   <div class="card">
-    <img src="./logo.png" alt="Logotipo SEGOV - Governo do Maranhão" class="logo" onerror="this.style.display='none'">
+    <img src="./logo.png" alt="Logotipo Tiago Mendonça Arquitetura e Engenharia" class="logo" onerror="this.style.display='none'">
     <h1 id="titulo-projeto">Carregando projeto...</h1>
     <p id="subtitulo">Buscando arquivos na pasta do projeto...</p>
 
-    <button type="button" id="btn3d" class="btn" disabled>🧊 Abrir Modelo 3D Interativo</button>
-    <button type="button" id="btnPdf" class="btn" disabled>📄 Abrir as Plantas do Projeto</button>
+    <button type="button" id="btn3d" class="btn btn-3d" disabled>Abrir Modelo 3D Interativo</button>
+    <button type="button" id="btnPdf" class="btn btn-pdf" disabled>Abrir as Plantas do Projeto</button>
+
   </div>
 
   <script>
@@ -101,11 +125,11 @@
         const resp = await fetch(APPS_SCRIPT_URL + "?pasta=" + encodeURIComponent(pastaId));
         const dados = await resp.json();
 
-        // Exibe o nome personalizado da URL, ou "Delegacia do Riachão - MA" na pasta padrão, ou o nome do arquivo
+        // Exibe o nome personalizado da URL, ou o título padrão na pasta padrão, ou o nome do arquivo
         if (nomePersonalizado) {
           document.getElementById("titulo-projeto").textContent = nomePersonalizado;
         } else if (pastaId === PASTA_PADRAO) {
-          document.getElementById("titulo-projeto").textContent = "SPO - Setor de Projeto e Orçamento";
+          document.getElementById("titulo-projeto").textContent = "Acesso ao Arquivo Digital";
         } else {
           document.getElementById("titulo-projeto").textContent = dados.nome;
         }
@@ -129,7 +153,7 @@
           btnPdf.disabled = false;
           btnPdf.onclick = () => { window.location.href = dados.pdfUrl; };
         } else {
-          btnPdf.textContent = "📄 Plantas não encontradas na pasta";
+          btnPdf.textContent = "Plantas não encontradas na pasta";
         }
       } catch (e) {
         document.getElementById("titulo-projeto").textContent = "Erro ao acessar pasta";
