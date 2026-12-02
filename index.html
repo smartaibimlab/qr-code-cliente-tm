@@ -136,8 +136,9 @@
         if (dados.ifcId) {
           const ifcDirectUrl = APPS_SCRIPT_URL + "?id=" + encodeURIComponent(dados.ifcId);
           const viewerHost = "https://" + "www.ifcvieweronline.eu/";
+          // tree=1 mostra a árvore espacial (projeto > terreno > edifício > pavimentos)
           const link3d = viewerHost + "?model=" + encodeURIComponent(ifcDirectUrl) +
-            "&ui=minimal&validate=0&toolbar=1&finish=daylight&lang=pt";
+            "&ui=minimal&validate=0&toolbar=1&tree=1&finish=daylight&lang=pt";
 
           btn3d.disabled = false;
           btn3d.onclick = () => { window.location.href = link3d; };
